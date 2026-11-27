@@ -1,0 +1,6 @@
+{
+  "name": "Northgate Campus Hub",
+  "description": "Unified university campus services portal for student complaints, facility problem reporting, departmental clearance, official document requests, lost and found, and campus operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

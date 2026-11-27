@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-body: "Public Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Accessibility Mode 1: High-Contrast Theme (WCAG AAA Foreground & Borders)
+   ========================================================================== */
+
+html.high-contrast :is(a, button, input, select, textarea, summary, [tabindex], [role="switch"]):focus-visible {
+  outline: 3px solid #1d4ed8 !important;
+  outline-offset: 2px !important;
+}
+
+html.high-contrast.dark :is(a, button, input, select, textarea, summary, [tabindex], [role="switch"]):focus-visible {
+  outline: 3px solid #fde047 !important;
+  outline-offset: 2px !important;
+}
+
+/* Light High-Contrast */
+html.high-contrast:not(.dark) body {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.high-contrast:not(.dark) .bg-slate-50,
+html.high-contrast:not(.dark) .bg-slate-100 {
+  background-color: #f8fafc !important;
+}
+
+html.high-contrast:not(.dark) .text-slate-400,
+html.high-contrast:not(.dark) .text-slate-500,
+html.high-contrast:not(.dark) .text-slate-600,
+html.high-contrast:not(.dark) .text-slate-700 {
+  color: #0f172a !important;
+}
+
+html.high-contrast:not(.dark) .border-slate-100,
+html.high-contrast:not(.dark) .border-slate-200,
+html.high-contrast:not(.dark) .border-slate-300 {
+  border-color: #0f172a !important;
+}
+
+html.high-contrast:not(.dark) .text-blue-800,
+html.high-contrast:not(.dark) .text-blue-700 {
+  color: #002b80 !important;
+}
+
+html.high-contrast:not(.dark) main a:not([class*="bg-"]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.high-contrast:not(.dark) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-width: 2px !important;
+  border-color: #000000 !important;
+}
+
+/* Dark High-Contrast */
+html.high-contrast.dark body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.high-contrast.dark .dark\:bg-slate-950 {
+  background-color: #000000 !important;
+}
+
+html.high-contrast.dark .dark\:bg-slate-900,
+html.high-contrast.dark .dark\:bg-slate-800 {
+  background-color: #0a0a0a !important;
+}
+
+html.high-contrast.dark .dark\:text-slate-400,
+html.high-contrast.dark .dark\:text-slate-300,
+html.high-contrast.dark .dark\:text-slate-200 {
+  color: #ffffff !important;
+}
+
+html.high-contrast.dark .dark\:border-slate-800,
+html.high-contrast.dark .dark\:border-slate-700,
+html.high-contrast.dark .dark\:divide-slate-800 > :not(:first-child) {
+  border-color: #e2e8f0 !important;
+}
+
+html.high-contrast.dark .dark\:text-blue-400 {
+  color: #fde047 !important;
+}
+
+html.high-contrast.dark main a:not([class*="bg-"]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.high-contrast.dark :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-width: 2px !important;
+  border-color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Accessibility Mode 2: Screen-Reader Optimized Layout
+   ========================================================================== */
+
+html.sr-optimized *,
+html.sr-optimized *::before,
+html.sr-optimized *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html.sr-optimized body {
+  line-height: 1.65;
+}
+
+html.sr-optimized main {
+  max-width: 56rem !important;
+}
+
+html.sr-optimized main .grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 1.5rem !important;
+}
+
+html.sr-optimized main .grid > * {
+  grid-column: span 1 / span 1 !important;
+}
+
+html.sr-optimized :is(a, button, input, select, textarea, summary, [tabindex], [role="switch"]):focus-visible {
+  outline: 3px solid #2563eb !important;
+  outline-offset: 2px !important;
+}
+
+html.sr-optimized.dark :is(a, button, input, select, textarea, summary, [tabindex], [role="switch"]):focus-visible {
+  outline: 3px solid #fde047 !important;
+  outline-offset: 2px !important;
+}

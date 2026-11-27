@@ -1,0 +1,395 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Campus user account profile for students, staff, department officers, and administrators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "studentId": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "program": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "residence": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["student", "staff", "department", "admin"] },
+        "notifyEmail": { "type": "boolean" },
+        "notifySms": { "type": "boolean" },
+        "highContrast": { "type": "boolean" },
+        "screenReaderOptimized": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "studentId", "department", "role", "notifyEmail", "notifySms", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit administrator registry document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "StaffRoleRecord": {
+      "title": "StaffRoleRecord",
+      "description": "Trusted staff or department officer role assignment keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["staff", "department"] },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "assignedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "department", "assignedBy", "createdAt", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Formal student complaint routed to an academic or administrative department.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "studentId": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "subject": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "desiredResolution": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+        "status": { "type": "string", "enum": ["submitted", "in_review", "assigned", "resolved", "closed"] },
+        "assignedTo": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "resolutionNote": { "type": "string", "minLength": 0, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "referenceCode", "studentName", "studentId", "department", "category", "subject", "description", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "CampusProblem": {
+      "title": "CampusProblem",
+      "description": "Physical facility, IT infrastructure, utility, or campus safety maintenance report.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "reporterName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "building": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "locationDetail": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "urgency": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "title": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["reported", "dispatched", "in_progress", "fixed", "closed"] },
+        "assignedStaff": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "staffNote": { "type": "string", "minLength": 0, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "referenceCode", "reporterName", "building", "locationDetail", "category", "urgency", "title", "description", "status", "createdAt", "updatedAt"]
+    },
+    "ClearanceRequest": {
+      "title": "ClearanceRequest",
+      "description": "Multi-departmental student clearance workflow across Library, Finance, Housing, Academic Department, and Labs.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "studentId": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "graduationTerm": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "in_progress", "approved", "rejected"] },
+        "libraryStatus": { "type": "string", "enum": ["pending", "approved", "hold"] },
+        "libraryNote": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "financeStatus": { "type": "string", "enum": ["pending", "approved", "hold"] },
+        "financeNote": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "housingStatus": { "type": "string", "enum": ["pending", "approved", "hold"] },
+        "housingNote": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "academicStatus": { "type": "string", "enum": ["pending", "approved", "hold"] },
+        "academicNote": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "labStatus": { "type": "string", "enum": ["pending", "approved", "hold"] },
+        "labNote": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "referenceCode", "studentName", "studentId", "department", "graduationTerm", "reason", "status", "libraryStatus", "financeStatus", "housingStatus", "academicStatus", "labStatus", "createdAt", "updatedAt"]
+    },
+    "DocumentRequest": {
+      "title": "DocumentRequest",
+      "description": "Official academic or registrar document request submitted by a student.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "studentId": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "documentType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "copies": { "type": "number" },
+        "deliveryMethod": { "type": "string", "enum": ["digital_pdf", "registrar_pickup"] },
+        "purpose": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["requested", "processing", "ready", "collected", "rejected"] },
+        "staffNote": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "referenceCode", "studentName", "studentId", "documentType", "copies", "deliveryMethod", "purpose", "status", "createdAt", "updatedAt"]
+    },
+    "LostFoundItem": {
+      "title": "LostFoundItem",
+      "description": "Campus lost and found item listing and claim record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["lost", "found"] },
+        "reporterName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "dateOccurred": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "contactHint": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "imageUrl": { "type": "string", "minLength": 0, "maxLength": 300, "pattern": "^(/uploads/lost-found/[a-zA-Z0-9_\\-]+\\.(jpg|png|webp))?$" },
+        "status": { "type": "string", "enum": ["open", "claim_pending", "claimed", "closed"] },
+        "claimedByUid": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "claimedByName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "claimNote": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "itemType", "reporterName", "title", "category", "location", "dateOccurred", "description", "contactHint", "status", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official university campus announcement or operational alert.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["academic", "facilities", "registrar", "safety", "events"] },
+        "priority": { "type": "string", "enum": ["normal", "important", "urgent"] },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "body": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "targetAudience": { "type": "string", "enum": ["all", "students", "staff"] },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "title", "category", "priority", "summary", "body", "targetAudience", "published", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time student status alert for clearance requests, document requests, and complaints.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["clearance", "document", "complaint"] },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "status": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "linkPath": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "createdByUid", "category", "entityId", "referenceCode", "title", "message", "status", "linkPath", "read", "createdAt", "updatedAt"]
+    },
+    "AdminInvite": {
+      "title": "AdminInvite",
+      "description": "Administrator onboarding invitation issued by an existing campus administrator.",
+      "type": "object",
+      "properties": {
+        "inviteCode": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "invitedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invitedByName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "revoked"] },
+        "acceptedByUid": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviteCode", "email", "department", "invitedByUid", "invitedByName", "status", "createdAt", "updatedAt"]
+    },
+    "FaqTopic": {
+      "title": "FaqTopic",
+      "description": "Published campus FAQ entry displayed dynamically on the student dashboard to deflect common support tickets.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "question": { "type": "string", "minLength": 6, "maxLength": 200 },
+        "answer": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "category": { "type": "string", "enum": ["clearance", "documents", "complaints", "facilities", "campus_life", "account"] },
+        "actionLabel": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "actionPath": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "displayOrder": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "question", "answer", "category", "displayOrder", "published", "createdAt", "updatedAt"]
+    },
+    "ServiceFeedback": {
+      "title": "ServiceFeedback",
+      "description": "Student ratings and experience feedback for portal services such as clearance and document requests.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "studentId": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "serviceType": { "type": "string", "enum": ["clearance", "document_request", "complaint_resolution", "campus_problem", "lost_found"] },
+        "referenceCode": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "wouldRecommend": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "studentName", "studentId", "department", "serviceType", "rating", "comment", "wouldRecommend", "createdAt", "updatedAt"]
+    },
+    "ClearanceSchedule": {
+      "title": "ClearanceSchedule",
+      "description": "Departmental office appointment hours, slot intervals, and room locations for clearance sessions.",
+      "type": "object",
+      "properties": {
+        "officeKey": { "type": "string", "enum": ["library", "finance", "housing", "academic", "lab"] },
+        "officeLabel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "location": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "startHour": { "type": "number" },
+        "endHour": { "type": "number" },
+        "slotMinutes": { "type": "number" },
+        "allowVirtual": { "type": "boolean" },
+        "weekdaysOnly": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["officeKey", "officeLabel", "location", "startHour", "endHour", "slotMinutes", "allowVirtual", "weekdaysOnly", "enabled", "updatedByUid", "updatedAt"]
+    },
+    "ClearanceSlotLock": {
+      "title": "ClearanceSlotLock",
+      "description": "Non-PII atomic slot reservation lock preventing double-booking across students.",
+      "type": "object",
+      "properties": {
+        "officeKey": { "type": "string", "enum": ["library", "finance", "housing", "academic", "lab"] },
+        "dateStr": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "startIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "bookedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appointmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["officeKey", "dateStr", "startIso", "bookedByUid", "appointmentId", "createdAt"]
+    },
+    "ClearanceAppointment": {
+      "title": "ClearanceAppointment",
+      "description": "Booked departmental clearance session with optional Google Calendar synchronization.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "slotLockId": { "type": "string", "minLength": 4, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clearanceRequestId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "clearanceRefCode": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "studentId": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "studentEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "officeKey": { "type": "string", "enum": ["library", "finance", "housing", "academic", "lab"] },
+        "officeLabel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "dateStr": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "startIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "endIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "timeLabel": { "type": "string", "minLength": 4, "maxLength": 60 },
+        "location": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "meetingMode": { "type": "string", "enum": ["in_person", "virtual"] },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["scheduled", "rescheduled", "completed", "cancelled", "no_show"] },
+        "calendarSynced": { "type": "boolean" },
+        "calendarEventId": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "calendarEventLink": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "officerNote": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "referenceCode", "slotLockId", "studentName", "studentId", "studentEmail", "department", "officeKey", "officeLabel", "dateStr", "startIso", "endIso", "timeLabel", "location", "meetingMode", "status", "calendarSynced", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student, staff, department, and admin user profiles (PII isolated to owner and admin)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Registry of administrator UIDs for RBAC enforcement."
+    },
+    "/staffRoles/{userId}": {
+      "schema": { "$ref": "#/entities/StaffRoleRecord" },
+      "description": "Trusted staff and department officer role assignments managed by admins."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Formal student complaints and tracking state."
+    },
+    "/campusProblems/{problemId}": {
+      "schema": { "$ref": "#/entities/CampusProblem" },
+      "description": "Campus facility, utility, IT, and safety problem reports."
+    },
+    "/clearanceRequests/{clearanceId}": {
+      "schema": { "$ref": "#/entities/ClearanceRequest" },
+      "description": "Multi-departmental student clearance requests and sign-off status."
+    },
+    "/documentRequests/{docRequestId}": {
+      "schema": { "$ref": "#/entities/DocumentRequest" },
+      "description": "Registrar and official document requests."
+    },
+    "/lostFoundItems/{itemId}": {
+      "schema": { "$ref": "#/entities/LostFoundItem" },
+      "description": "Campus lost and found item board."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Published campus notices and service announcements."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Real-time student notifications for status changes on clearances, documents, and complaints."
+    },
+    "/adminInvites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/AdminInvite" },
+      "description": "Single-use administrator onboarding invitations issued by verified admins."
+    },
+    "/faqTopics/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqTopic" },
+      "description": "Campus FAQ help topics dynamically queried by students on the dashboard."
+    },
+    "/serviceFeedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/ServiceFeedback" },
+      "description": "Student ratings and service feedback submissions for portal workflows."
+    },
+    "/clearanceSchedules/{officeKey}": {
+      "schema": { "$ref": "#/entities/ClearanceSchedule" },
+      "description": "Departmental clearance office appointment schedules and locations."
+    },
+    "/clearanceSlotLocks/{lockId}": {
+      "schema": { "$ref": "#/entities/ClearanceSlotLock" },
+      "description": "PII-free atomic slot reservation locks for departmental clearance sessions."
+    },
+    "/clearanceAppointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/ClearanceAppointment" },
+      "description": "Student clearance session bookings synced with Google Calendar."
+    }
+  }
+}
